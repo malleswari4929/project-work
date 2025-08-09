@@ -1,0 +1,101 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Student {
+    int rollNumber;
+    String name;
+    String course;
+
+    Student(int rollNumber, String name, String course) {
+        this.rollNumber = rollNumber;
+        this.name = name;
+        this.course = course;
+    }
+
+    public String toString() {
+        return "Roll No: " + rollNumber + ", Name: " + name + ", Course: " + course;
+    }
+}
+
+public class StudentManagementSystem {
+    static ArrayList<Student> studentList = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice;
+
+        do {
+            System.out.println("\n==== Student Management System ====");
+            System.out.println("1. Add Student");
+            System.out.println("2. Display All Students");
+            System.out.println("3. Search Student by Roll No");
+            System.out.println("4. Delete Student");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1: addStudent(); break;
+                case 2: displayAll(); break;
+                case 3: searchStudent(); break;
+                case 4: deleteStudent(); break;
+                case 5: System.out.println("Exiting..."); break;
+                default: System.out.println("Invalid choice!");
+            }
+        } while (choice != 5);
+    }
+
+    static void addStudent() {
+        System.out.print("Enter Roll Number: ");
+        int roll = sc.nextInt();
+        sc.nextLine(); // consume newline
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Course: ");
+        String course = sc.nextLine();
+
+        studentList.add(new Student(roll, name, course));
+        System.out.println("Student added successfully.");
+    }
+
+    static void displayAll() {
+        if (studentList.isEmpty()) {
+            System.out.println("No students found.");
+            return;
+        }
+
+        for (Student s : studentList) {
+            System.out.println(s);
+        }
+    }
+
+    static void searchStudent() {
+        System.out.print("Enter Roll Number to Search: ");
+        int roll = sc.nextInt();
+        boolean found = false;
+
+        for (Student s : studentList) {
+            if (s.rollNumber == roll) {
+                System.out.println("Student Found: " + s);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Student not found.");
+        }
+    }
+
+    static void deleteStudent() {
+        System.out.print("Enter Roll Number to Delete: ");
+        int roll = sc.nextInt();
+        boolean removed = studentList.removeIf(s -> s.rollNumber == roll);
+
+        if (removed) {
+            System.out.println("Student deleted successfully.");
+        } else {
+            System.out.println("Student not found.");
+        }
+    }
+}
